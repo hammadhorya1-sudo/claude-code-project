@@ -1,0 +1,19 @@
+{
+  "name": "عيادة الدكتور زيدان أسعد لطب الأسنان",
+  "address": "بيت لحم – أرطاس – فلسطين",
+  "phone": "0598365833",
+  "instagram": "https://www.instagram.com/dr.zidandental",
+  "timezone": "Asia/Hebron",
+  "hours": {"open": "13:00", "close": "20:00"},
+  "closed_days": ["friday"],
+  "chairs": 1,
+  "appointment_minutes": {"min": 30, "max": 40, "default": 40},
+  "currency": "ILS",
+  "services": [
+    {"name": "علاج العصب", "price": 300},
+    {"name": "الحشوة التجميلية", "price": 150},
+    {"name": "تركيب الزيركون", "price": 1000, "unit": "لكل سن"},
+    {"name": "تركيب البورسلان", "price": 500, "unit": "لكل سن"},
+    {"name": "تنظيف الأسنان", "price": 100}
+  ]
+}

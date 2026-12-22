@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معاينة تصميم المساعد</title>
+<meta name="claude:search" content="Interactive Arabic design preview for a dental clinic assistant app. Pick one of six colour palettes and one of three layout styles, and see them on a live mock-up with dashboard, chat, voice room and appointments, on phone or computer, light or dark. Also shows the clinic's cartoon dentist character in all his expressions. A style tile and UI theme chooser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#fff;--card:#f3f6fc;--ink:#12213d;--mute:#53617c;--line:#d5ddec;--pri:#1f3a6e;--onpri:#fff;--acc:#1f74c4;--soft:#dfe9fb;--chrome:#1f3a6e;--onchrome:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0}img{max-width:100%;display:block}
+.band{padding:clamp(24px,3vw,44px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+.top{background:var(--chrome);color:var(--onchrome);padding-block:28px 24px}
+.top h1{font-size:clamp(30px,4.4vw,46px);line-height:1.15;font-weight:700}
+.top p{margin-top:8px;max-width:60ch}
+.picks{display:grid;gap:18px;margin-top:22px}
+.picks h2{font-size:17px;font-weight:600;margin-bottom:8px}
+.pals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.pal,.sty{background:#fff;color:#14203a;border-radius:12px;padding:8px;text-align:start;min-height:44px;border:3px solid transparent}
+.pal[aria-pressed=true],.sty[aria-pressed=true]{border-color:var(--ring)}
+.pal span{display:flex;height:44px;border-radius:7px;overflow:hidden}.pal i{flex:1}.pal i:first-child{flex:2.4}
+.pal b,.sty b{display:block;font-size:15px;font-weight:600;line-height:1.35;margin-top:6px}
+.sty b{margin:0;font-size:16px}.sty{padding:10px 14px}.sty small{font-size:14px;line-height:1.45;display:block;color:#46536e}
+.stys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:860px){.pals{grid-template-columns:repeat(3,minmax(0,1fr))}.stys{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:14px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--card);border-radius:12px;padding:4px}
+.seg button{min-height:44px;padding:0 14px;border-radius:9px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--pri);color:var(--onpri)}
+/* التطبيق */
+.stage{display:grid;justify-items:center}
+.app{container-type:inline-size;width:100%;height:700px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg);font-family:var(--f);transition:width .3s}
+.app.phone{width:min(390px,100%);height:760px;border:9px solid #10151f;border-radius:38px}
+.shell{display:grid;height:100%;grid-template:"nav main" 1fr/216px 1fr}
+.nav{grid-area:nav;background:var(--chrome);color:var(--onchrome);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+.nav .logo{display:flex;gap:10px;align-items:center;font-weight:700;padding:0 8px 14px;line-height:1.3}.logo svg{width:32px;height:32px;flex:none}
+.nav button{display:flex;gap:11px;align-items:center;min-height:44px;padding:0 12px;border-radius:calc(var(--r)*.6);text-align:start;font-size:15px}
+.nav svg{width:21px;height:21px;flex:none}
+.nav button[aria-current=page]{background:var(--onchrome);color:var(--chrome);font-weight:600}
+.main{grid-area:main;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:16px}
+.box{background:var(--card);border-radius:var(--r);padding:16px 18px}
+.box h3{font-size:17px;margin-bottom:8px;font-weight:600}
+.hero{background:var(--soft);border-radius:var(--r);display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding:0 24px}
+.hero div{padding:22px 0;align-self:center}.hero h2{font-size:27px;line-height:1.3}.hero img{height:196px;width:auto;margin-top:12px}
+.btn{background:var(--pri);color:var(--onpri);border-radius:calc(var(--r)*.6);min-height:44px;padding:0 18px;font-weight:600;margin-top:12px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kp b{display:block;font-size:32px;line-height:1.1;color:var(--pri)}.kp span{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.row{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.row:first-of-type{border:0}.row time{font-weight:600}.row small{display:block;color:var(--mute);font-size:13px}
+.tag{font-size:13px;border-radius:99px;padding:2px 11px;background:var(--soft);white-space:nowrap}.tag.n{background:var(--acc);color:var(--onacc)}
+.hb{display:grid;grid-template-columns:92px 1fr 18px;gap:8px;align-items:center;font-size:14px;padding:5px 0}.hb i{height:14px;background:var(--pri);border-radius:0 0 0 0;border-start-end-radius:4px;border-end-end-radius:4px}
+.chat{flex:1;display:flex;flex-direction:column;gap:12px}.msg{max-width:76%;padding:11px 16px;border-radius:var(--r);background:var(--card)}
+.me{align-self:flex-start;background:var(--pri);color:var(--onpri)}.ai{align-self:flex-end;display:flex;gap:10px;align-items:flex-end;background:none;padding:0;max-width:86%}
+.ai p{background:var(--card);border-radius:var(--r);padding:11px 16px}.ai img{width:74px;flex:none}
+.ask{display:flex;gap:8px;background:var(--card);border-radius:var(--r);padding:8px 14px;align-items:center;color:var(--mute);margin-top:auto}.ask svg{width:24px;color:var(--pri);margin-inline-start:auto}
+.voice{flex:1;display:grid;justify-items:center;align-content:center;gap:12px;text-align:center}
+.halo{width:290px;height:290px;border-radius:50%;background:var(--soft);display:grid;place-items:end center;overflow:hidden;box-shadow:0 0 0 14px color-mix(in srgb,var(--acc) 22%,transparent)}
+.halo img{height:262px;width:auto;max-width:none}.voice h2{font-size:24px;margin-top:14px}
+.ctl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.ctl button{min-height:44px;padding:0 16px;border-radius:99px;background:var(--card);font-weight:500}.ctl .on{background:var(--pri);color:var(--onpri)}
+.free{color:var(--mute)}
+/* النمط 2: الشخصية في المركز */
+[data-style="2"] .shell{grid-template:"main" 1fr "nav" auto/1fr}
+[data-style="2"] .nav{flex-direction:row;justify-content:center;margin:0 auto 14px;border-radius:99px;padding:7px;gap:4px}
+[data-style="2"] .nav .logo{display:none}[data-style="2"] .nav button{border-radius:99px;padding:0 18px}
+.center{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:18px;flex:1;align-items:stretch}
+.center>section{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.star{background:var(--soft);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 18px 0;justify-content:flex-start!important}
+.star h2{font-size:28px;line-height:1.25}.star img{margin-top:auto;height:400px;width:auto}
+.center .box b{font-size:38px;line-height:1.05;color:var(--pri);display:block}
+/* النمط 3: مكتب الاستقبال */
+[data-style="3"] .shell{grid-template:"nav" auto "main" 1fr/1fr}
+[data-style="3"] .nav{flex-direction:row;padding:0 14px;align-items:stretch;gap:0}[data-style="3"] .nav .logo{padding:10px 0;margin-inline-end:auto}
+[data-style="3"] .nav button{border-radius:0;min-height:56px}[data-style="3"] .main{padding:16px;gap:12px}
+[data-style="3"] .box{background:none;border:1px solid var(--line)}
+.desk{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;flex:1}.desk aside{display:grid;gap:12px;align-content:start}
+.slot{display:grid;grid-template-columns:62px 1fr;border-top:1px solid var(--line);min-height:60px}.slot time{padding-top:7px;font-weight:600;font-size:15px}
+.slot div{margin:5px 0;padding:5px 12px;background:var(--soft);display:flex;justify-content:space-between;align-items:center;gap:8px;border-radius:calc(var(--r)*.6)}.slot small{display:block;font-size:13px;color:var(--mute)}
+.slot div.free{background:none;border:1px dashed var(--line)}
+.mini{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:end;background:var(--soft);padding:12px 14px 0;border-radius:var(--r)}.mini img{height:120px;width:auto}.mini p{padding-bottom:14px;align-self:center;font-weight:500}
+.kp.k2{grid-template-columns:1fr 1fr}
+@container(max-width:760px){
+.shell,[data-style] .shell{grid-template:"main" 1fr "nav" auto/minmax(0,1fr)}
+.nav,[data-style] .nav{flex-direction:row;justify-content:space-around;margin:0;padding:6px;border-radius:0;gap:2px}
+[data-style="2"] .nav{margin:0 10px 10px;border-radius:26px}
+.nav .logo,[data-style] .nav .logo{display:none}
+.nav button,[data-style] .nav button{flex-direction:column;gap:1px;font-size:13px;padding:5px 4px;flex:1;min-height:52px;justify-content:center}
+[data-style="2"] .nav button{border-radius:20px}
+.main{padding:14px}.two,.center,.desk{grid-template-columns:minmax(0,1fr)}.center{flex:none}.center .star{order:-1}.star img{height:220px;margin-top:10px}
+.kp{grid-template-columns:1fr 1fr}.hero{padding:0 14px;gap:6px}.hero h2{font-size:21px}.hero img{height:140px}.desk aside{order:-1}
+.halo{width:240px;height:240px}.halo img{height:218px}.msg{max-width:88%}.ai{max-width:96%}.ai img{width:58px}}
+.note{color:var(--mute);font-size:14px;margin-top:10px}
+.choice{background:var(--soft)}.choice .in{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}.choice h2{font-size:24px;line-height:1.35}.choice .btn{margin:0}
+.lib h2{font-size:28px;margin-bottom:6px}
+.faces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:18px}
+figure{margin:0;text-align:center;font-weight:500}.faces div{background:var(--soft);border-radius:14px;height:180px;display:grid;place-items:end center;overflow:hidden}.faces img{max-height:168px;width:auto}
+figcaption{padding-top:5px;font-size:15px}
+.ang{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}.ang div{height:400px;background:var(--soft);border-radius:14px;display:grid;place-items:end center;overflow:hidden}.ang img{max-height:384px;width:auto}
+@media(max-width:760px){.faces{grid-template-columns:repeat(3,minmax(0,1fr))}.faces div{height:128px}.faces img{max-height:120px}.ang{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.ang figure:first-child{grid-column:1/-1}.ang div{height:280px}.ang img{max-height:268px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="band top"><div class="in"><h1>المساعد الذكي للدكتور زيدان أسعد</h1><p>اختر لوحة ألوان ونمط تصميم، وشوفهم مباشرة على التطبيق تحت.</p>
+<div class="picks"><div><h2>لوحة الألوان</h2><div class="pals" id="pals"></div></div><div><h2>نمط التصميم</h2><div class="stys" id="stys"></div></div></div></div></header>
+<main><section class="band"><div class="in">
+<div class="bar"><div class="seg" id="scr" role="group" aria-label="الشاشة"></div><div class="seg" id="opt" role="group" aria-label="العرض"></div></div>
+<div class="stage"><div class="app" id="app"></div></div>
+<p class="note">نموذج شكلي للمعاينة: أسماء المرضى والأعداد أمثلة وليست بيانات حقيقية، والأسعار من قائمتك.</p></div></section>
+<section class="band choice"><div class="in"><h2 id="sum" aria-live="polite"></h2><button class="btn" id="copy">انسخ اختياري</button></div></section>
+<section class="band lib"><div class="in"><h2>مكتبة الشخصية</h2><p>مقصوصة من صورك المرجعية كما هي، من غير إعادة رسم، فالملامح والشعار والملابس ثابتة.</p><div class="faces" id="faces"></div><div class="ang" id="ang"></div></div></section></main>
+<script>{
+const $=i=>document.getElementById(i),R=document.documentElement;
+// light / dark: bg card ink mute line pri onpri acc onacc soft chrome onchrome
+const K=['bg','card','ink','mute','line','pri','onpri','acc','onacc','soft','chrome','onchrome'];
+const P=[
+['كحلي العيادة','#7cc0ff','#ffffff #f2f5fb #12213d #53617c #d5ddec #1f3a6e #ffffff #1f74c4 #ffffff #dfe9fb #1f3a6e #ffffff','#0d1626 #16233a #eaf0fb #a3b2cd #2b3b58 #8fb8f5 #0d1626 #5aaaf0 #0d1626 #1f3355 #0a1120 #eaf0fb'],
+['أزرق الشعار','#0b1f4d','#ffffff #f4f4fc #101c3a #545d7a #dadcf0 #1457bd #ffffff #0b2f73 #ffffff #e4e6fb #1457bd #ffffff','#0e1230 #191e42 #eceeff #a9afd6 #30376a #8db4ff #0e1230 #c3c8ff #0e1230 #262d5e #123f8c #ffffff'],
+['أبيض المعطف','#1f74c4','#ffffff #f5f6fa #15233f #56617a #dce1ec #17366b #ffffff #2f86d6 #06172e #e8eef8 #e9edf8 #17366b','#111722 #1b2331 #edf1f8 #a7b1c4 #323d50 #a9c8f5 #111722 #63aee9 #111722 #26344b #1b2331 #dbe6fa'],
+['زيتون بيت لحم','#f0c25a','#fdfcf8 #f3f1e7 #272b1a #5d614c #dcd9c6 #4d5f27 #ffffff #a8571f #ffffff #e6e9d0 #4d5f27 #ffffff','#171a10 #22271a #f0f1e4 #b3b79d #3b422c #bccb84 #171a10 #e59a5e #171a10 #333c20 #2c3717 #f0f1e4'],
+['نعناع وكورال','#ff9f8a','#ffffff #eff8f6 #0d2b2b #4b6665 #cde3df #0a6b67 #ffffff #c9452f #ffffff #d3efe9 #0a6b67 #ffffff','#081c1c #112b2b #e4f5f2 #9dbdb9 #264444 #6fd3c5 #081c1c #ff8f78 #081c1c #17403e #0a4644 #e4f5f2'],
+['رمان ومشمش','#ffc078','#fffdfb #fbf1ec #35141f #74525c #ecd8d2 #8e2743 #ffffff #a85408 #ffffff #fbdfcc #8e2743 #ffffff','#1f0d14 #2e1720 #fbebe6 #cba7ae #4d2c37 #f29ab0 #1f0d14 #f6b06a #1f0d14 #4a2130 #571a2c #fbebe6']];
+const S=[['عيادة هادئة','قائمة جانبية ومساحات مريحة. مناسب لاستخدام كل الأقسام يوميًا.','16px','"IBM Plex Sans Arabic"'],['الشخصية في المركز','الدكتور الكرتوني كبير بالوسط، والمحادثة والصوت هما الأساس.','28px','Tajawal'],['مكتب الاستقبال','جدول اليوم أول إشي قدامك، ومعلومات أكثر في شاشة وحدة.','6px','"Readex Pro"']];
+const I={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',voice:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${I[k]}</svg>`;
+const N=[['home','الرئيسية'],['chat','المحادثة'],['voice','الصوت'],['cal','المواعيد']];
+const D=[['1:00','سارة م.','تنظيف الأسنان','مؤكد'],['2:00','أحمد ع.','حشوة تجميلية','مؤكد'],['3:00','ليلى خ.','علاج العصب','جديد'],['4:00'],['5:00','يوسف س.','تركيب زيركون','مؤكد'],['6:00','رنا د.','تركيب بورسلان','مؤكد'],['7:00']];
+const img=(n,a='')=>`<img src="c/${n}.png" alt="${a}">`,tag=t=>`<span class="tag${t=='جديد'?' n':''}">${t}</span>`;
+const rows=D.filter(d=>d[1]).map(d=>`<div class="row"><time>${d[0]}</time><span>${d[1]}<small>${d[2]}</small></span>${tag(d[3])}</div>`).join('');
+const slots=D.map(d=>`<div class="slot"><time>${d[0]}</time>${d[1]?`<div><span>${d[1]}<small>${d[2]}</small></span>${tag(d[3])}</div>`:'<div class="free">متاح</div>'}</div>`).join('');
+const bars='<div class="box"><h3>الخدمات المطلوبة هالأسبوع</h3>'+[['تنظيف',9],['حشوة',7],['عصب',5],['زيركون',3],['بورسلان',2]].map(b=>`<div class="hb"><span>${b[0]}</span><i style="width:${b[1]/9*100}%"></i><b>${b[1]}</b></div>`).join('')+'</div>';
+const k=[[5,'مواعيد اليوم'],[3,'رسائل تحتاج ردًا'],[2,'منشورات جاهزة'],[4,'مهام غير منجزة']],kp=c=>`<div class="kp ${c}">${k.map(x=>`<div class="box"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
+const home={
+1:()=>`<div class="hero"><div><h2>أهلًا دكتور زيدان</h2><p>عندك 5 مواعيد اليوم، أولهم الساعة 1:00.</p><button class="btn" data-go="chat">احكي معي</button></div>${img('welcoming','الدكتور يرحب')}</div>${kp('')}<div class="two"><div class="box"><h3>مواعيد اليوم</h3>${rows}</div>${bars}</div>`,
+2:()=>`<div class="center"><section><div class="box"><b>5</b>مواعيد اليوم</div><div class="box"><b>3</b>رسائل تحتاج ردًا</div><div class="box"><h3>الموعد القادم</h3>سارة م.، تنظيف الأسنان، 1:00</div></section><section class="star"><h2>أهلًا دكتور، شو نعمل اليوم؟</h2><button class="btn" data-go="voice">ابدأ محادثة صوتية</button>${img('ready','الدكتور مستعد للمساعدة')}</section><section><button class="box" style="text-align:start" data-go="chat"><h3>اكتب لي منشورًا</h3>إعلان أو نصيحة أو ريلز</button><button class="box" style="text-align:start" data-go="cal"><h3>أضف موعدًا</h3>الساعة 4:00 متاحة اليوم</button><button class="box" style="text-align:start" data-go="chat"><h3>رد على مريض</h3>الصق الرسالة وبعطيك ردين</button></section></div>`,
+3:()=>`<div class="desk"><div class="box"><h3>جدول اليوم، من 1:00 إلى 8:00</h3>${slots}</div><aside><div class="mini">${img('encouraging','الدكتور ينبه')}<p>ليلى خ. موعدها الساعة 3:00 ولسا مش مؤكد.</p></div>${kp('k2')}${bars}</aside></div>`};
+const V={home:()=>home[s.s](),
+chat:()=>`<div class="chat"><div class="msg me">قديش سعر علاج العصب؟</div><div class="msg ai">${img('happy')}<p>علاج العصب عنا بـ 300 شيكل. بتحب أشوفلك موعد؟</p></div><div class="msg me">وتقويم الأسنان؟</div><div class="msg ai">${img('thinking')}<p>التقويم مش موجود بقائمة الأسعار عندي، فالسعر بحاجة لتأكيد من العيادة.</p></div><div class="msg me">احجز لأحمد اليوم الساعة 4</div><div class="msg ai">${img('happy')}<p>الساعة 4:00 متاحة. أثبّت الموعد باسم أحمد؟</p></div><div class="ask">اكتب رسالتك ${ic('voice')}</div></div>`,
+voice:()=>`<div class="voice"><div class="halo">${img('ready','الدكتور يستمع')}</div><h2>بسمعك، تفضل</h2><p>«شو عندي مواعيد اليوم بعد الساعة ثلاثة؟»</p><div class="ctl"><button class="on">إنهاء المحادثة</button><button>كتم الصوت</button><button>إخفاء النص</button></div></div>`,
+cal:()=>`<div class="mini">${img('working','الدكتور يعمل على الكمبيوتر')}<p>5 مواعيد اليوم، وفي وقتين متاحين: 4:00 و7:00.</p></div><div class="box"><h3>مواعيد اليوم</h3>${slots}</div>`};
+const tooth='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M16 7c-3-2-9-3-10 3-1 5 2 8 3 13 .6 3 3 4 4 0 .6-3 1-6 3-6s2.400 3 3 6c1 4 3.400 3 4 0 1-5 4-8 3-13-1-6-7-5-10-3z"/></svg>';
+let s={p:0,s:1,v:'home',d:0,m:0};try{Object.assign(s,JSON.parse(localStorage.zpv||'{}'))}catch{}
+const seg=(el,a)=>el.innerHTML=a.map(x=>`<button data-k="${x[0]}" data-v="${x[1]}" aria-pressed="${s[x[0]]==x[1]}">${x[2]}</button>`).join('');
+const sys=matchMedia('(prefers-color-scheme:dark)'),dark=()=>s.m?s.m==2:(R.dataset.theme?R.dataset.theme=='dark':sys.matches);
+const text=()=>`اخترت لوحة ${s.p+1} (${P[s.p][0]}) مع نمط ${s.s} (${S[s.s-1][0]})`;
+function draw(){
+ const dk=dark(),c=P[s.p][dk?3:2].split(' ');K.forEach((n,i)=>R.style.setProperty('--'+n,c[i]));R.style.setProperty('--ring',P[s.p][1]);
+ R.style.colorScheme=dk?'dark':'light';R.style.setProperty('--r',S[s.s-1][2]);R.style.setProperty('--f',S[s.s-1][3]+',Tahoma,sans-serif');
+ $('pals').innerHTML=P.map((p,i)=>{const h=p[2].split(' ');return `<button class="pal" data-k="p" data-v="${i}" aria-pressed="${s.p==i}"><span>${[10,7,9,1].map(j=>`<i style="background:${h[j]}"></i>`).join('')}</span><b>${i+1}. ${p[0]}</b></button>`}).join('');
+ $('stys').innerHTML=S.map((x,i)=>`<button class="sty" data-k="s" data-v="${i+1}" aria-pressed="${s.s==i+1}"><b>${i+1}. ${x[0]}</b><small>${x[1]}</small></button>`).join('');
+ seg($('scr'),N.map(n=>['v',n[0],n[1]]));
+ $('opt').innerHTML=[['d',0,'كمبيوتر',s.d==0],['d',1,'هاتف',s.d==1],['m',1,'فاتح',!dk],['m',2,'داكن',dk]].map(x=>`<button data-k="${x[0]}" data-v="${x[1]}" aria-pressed="${x[3]}">${x[2]}</button>`).join('');
+ const a=$('app');a.dataset.style=s.s;a.classList.toggle('phone',s.d==1);
+ a.innerHTML=`<div class="shell"><nav class="nav" aria-label="أقسام التطبيق"><div class="logo">${tooth}<span>د. زيدان أسعد</span></div>${N.map(n=>`<button data-go="${n[0]}"${s.v==n[0]?' aria-current="page"':''}>${ic(n[0])}${n[1]}</button>`).join('')}</nav><div class="main">${V[s.v]()}</div></div>`;
+ $('sum').textContent=text();try{localStorage.zpv=JSON.stringify(s)}catch{}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k],[data-go]');if(!b)return;const {k,v,go}=b.dataset,id=b.closest('[id]').id;
+ if(go)s.v=go;else s[k]=k=='v'?v:+v;draw();$(id).querySelector(go?`[data-go="${go}"]`:`[data-k="${k}"][data-v="${v}"]`)?.focus({preventScroll:true})});
+$('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(text());b.textContent='تم النسخ، الصقه في المحادثة'}catch{b.textContent='اكتب الاختيار في المحادثة'}setTimeout(()=>b.textContent='انسخ اختياري',2500)};
+$('faces').innerHTML=[['happy','سعيد'],['laughing','يضحك'],['calm','مبتسم بهدوء'],['welcoming','يرحب بالزوار'],['goodbye','يودع المرضى'],['ready','مستعد للمساعدة'],['explaining','يشرح معلومة'],['pointing','يشير'],['encouraging','يشجع المريض'],['thinking','يفكر'],['phone','يتحدث بالهاتف'],['working','يعمل على الكمبيوتر'],['excited','متحمس'],['surprised','متفاجئ'],['worried','قلق'],['sad','حزين'],['apologizing','يعتذر'],['angry','غاضب']].map(f=>`<figure><div>${img(f[0])}</div><figcaption>${f[1]}</figcaption></figure>`).join('');
+$('ang').innerHTML=[['closeup','لقطة قريبة'],['front','من الأمام'],['right','الجانب الأيمن'],['back','من الخلف'],['left','الجانب الأيسر']].map(f=>`<figure><div>${img('angle-'+f[0])}</div><figcaption>${f[1]}</figcaption></figure>`).join('');
+new MutationObserver(draw).observe(R,{attributes:true,attributeFilter:['data-theme']});sys.addEventListener('change',draw);draw();
+}</script></body></html>

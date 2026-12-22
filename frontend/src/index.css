@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark,.dark *));
+@theme{--font-sans:"Tajawal",Tahoma,sans-serif;
+--color-bg:var(--bg);--color-card:var(--card);--color-ink:var(--ink);--color-mute:var(--mute);--color-line:var(--line);
+--color-pri:var(--pri);--color-onpri:var(--onpri);--color-acc:var(--acc);--color-onacc:var(--onacc);--color-soft:var(--soft);--color-chrome:var(--chrome);--color-onchrome:var(--onchrome);--color-bad:var(--bad)}
+:root{color-scheme:light;--bg:#fff;--card:#f2f5fb;--ink:#12213d;--mute:#53617c;--line:#d5ddec;--pri:#1f3a6e;--onpri:#fff;--acc:#1f74c4;--onacc:#fff;--soft:#dfe9fb;--chrome:#1f3a6e;--onchrome:#fff;--bad:#b3261e}
+.dark{color-scheme:dark;--bg:#0d1626;--card:#16233a;--ink:#eaf0fb;--mute:#a3b2cd;--line:#2b3b58;--pri:#8fb8f5;--onpri:#0d1626;--acc:#5aaaf0;--onacc:#0d1626;--soft:#1f3355;--chrome:#24457f;--onchrome:#eaf0fb;--bad:#ffb4ab}
+@layer base{
+html,body,#root{height:100%}body{background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1{font-size:28px;font-weight:700;line-height:1.3}h2{font-size:20px;font-weight:700}
+input,select,textarea{width:100%;min-height:46px;padding:8px 14px;border-radius:16px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-size:17px}
+label{display:block;font-weight:500}label>span{display:block;margin-bottom:4px}}
+@layer components{
+.box{background:var(--card);border-radius:28px;padding:18px 22px}
+.btn{background:var(--pri);color:var(--onpri);border-radius:18px;min-height:46px;padding:4px 20px;font-weight:700}
+.btn2{background:var(--soft);color:var(--ink);border-radius:18px;min-height:46px;padding:4px 18px;font-weight:500}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:99px;min-height:44px;padding:2px 16px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.tag{font-size:14px;border-radius:99px;padding:2px 12px;white-space:nowrap;background:var(--soft)}}
+dialog{margin:auto;border:0;border-radius:28px;background:var(--bg);color:var(--ink);padding:22px;width:min(560px,calc(100vw - 24px));max-height:92dvh}
+dialog::backdrop{background:rgb(8 16 34/.55)}
+@media(prefers-reduced-motion:no-preference){.breathe{animation:b 4s ease-in-out infinite;transform-origin:bottom}@keyframes b{50%{transform:scale(1.012)}}}

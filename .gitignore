@@ -1,0 +1,13 @@
+data/
+logs/
+backups/
+.venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+.env
+dist/
+*.zip
+*.db
+*.key
+*.pem
