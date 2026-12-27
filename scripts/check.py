@@ -18,4 +18,4 @@ checks = [
 ]
 for name, value, ok, fix in checks:
     print(("✓ " if ok else "✗ ") + f"{name}: {value}" + ("" if ok else f"  ←  {fix}"))
-print("\nعند أول تشغيل سيتم تنزيل: fastapi و uvicorn و tzdata داخل مجلد التطبيق (.venv) فقط.")
+print("\nعند أول تشغيل سيتم تنزيل: مكونات بايثون المذكورة في requirements.txt داخل مجلد التطبيق (.venv) فقط.")

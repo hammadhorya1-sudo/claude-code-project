@@ -2,7 +2,8 @@ import {createContext,useContext,useEffect,useRef,useState} from 'react'
 
 export async function api(path,method='GET',body){
   let r
-  try{r=await fetch('/api'+path,{method,headers:body?{'Content-Type':'application/json'}:{},body:body&&JSON.stringify(body)})}
+  const raw=body instanceof Blob
+  try{r=await fetch('/api'+path,{method,headers:body&&!raw?{'Content-Type':'application/json'}:{},body:raw?body:body&&JSON.stringify(body)})}
   catch{throw new Error('التطبيق غير متصل. تأكد إنه نافذة التشغيل مفتوحة.')}
   const d=await r.json().catch(()=>({}))
   if(r.status===401&&!['/login','/pin'].includes(path))dispatchEvent(new Event('locked'))

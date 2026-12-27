@@ -55,7 +55,8 @@ async def headers(request, call_next):
 @app.exception_handler(RequestValidationError)
 async def invalid(request, exc):
     fields = {"name": "الاسم", "phone": "رقم الهاتف", "pin": "الرمز", "start": "التاريخ والوقت", "service": "الخدمة",
-              "price": "السعر", "title": "المهمة", "body": "الملاحظة", "minutes": "مدة الموعد", "due": "التاريخ"}
+              "price": "السعر", "title": "المهمة", "body": "الملاحظة", "minutes": "مدة الموعد", "due": "التاريخ",
+              "text": "النص", "key": "المفتاح", "model": "اسم النموذج", "url": "الرابط"}
     bad = [fields.get(str(e["loc"][-1]), str(e["loc"][-1])) for e in exc.errors()]
     return JSONResponse({"detail": "تأكد من: " + "، ".join(dict.fromkeys(bad))}, 422)
 
@@ -469,6 +470,10 @@ def make_backup():
     return {"file": db.backup().name}
 
 
+from . import chat, kb  # noqa: E402  (تستخدم الدوال المعرّفة أعلاه)
+
+for r in (kb.router, chat.router):
+    api.include_router(r)
 app.include_router(open_api)
 app.include_router(api)
 DIST = db.ROOT / "frontend" / "dist"

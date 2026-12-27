@@ -1,24 +1,8 @@
-import importlib
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
-import pytest
-from fastapi.testclient import TestClient
-
 THU, FRI, SAT = "2026-12-24", "2026-12-25", "2026-12-26"
-
-
-@pytest.fixture
-def c(tmp_path, monkeypatch):
-    from backend import auth, db, main, schedule
-    monkeypatch.setattr(db, "HOME", tmp_path)
-    monkeypatch.setattr(db, "DB", tmp_path / "data/clinic.db")
-    monkeypatch.setattr(db, "BACKUPS", tmp_path / "backups")
-    monkeypatch.setattr(schedule, "now", lambda: datetime(2026, 12, 24, 10, 0))
-    with TestClient(main.app, base_url="http://localhost", client=("127.0.0.1", 1)) as cl:
-        assert cl.post("/api/setup", json={"pin": "1234"}).status_code == 200
-        yield cl
 
 
 def book(c, start=f"{THU}T13:00", name="سارة", phone="0599000001", minutes=40, **k):
@@ -32,13 +16,14 @@ def test_prices_match_owner_list(c):
 
 def test_everything_needs_pin(c):
     c.cookies.clear()
+    from backend import chat, kb
     from backend.main import api
     n = 0
-    for r in api.routes:
+    for r in [r for x in (api, kb.router, chat.router) for r in x.routes if hasattr(r, "methods")]:
         for m in r.methods:
             n += 1
-            assert c.request(m, r.path.replace("{id}", "1"), json={}).status_code == 401, r.path
-    assert n > 25
+            assert c.request(m, "/api" * (not r.path.startswith("/api")) + r.path.replace("{id}", "1"), json={}).status_code == 401, r.path
+    assert n > 40
 
 
 def test_pin_lockout_and_setup_once(c):

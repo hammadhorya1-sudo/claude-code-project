@@ -12,11 +12,11 @@ if not defined PY (
   pause
   exit /b 1
 )
-if not exist .venv\ready (
-  echo First run: installing the app components...
+fc /b requirements.txt .venv\installed.txt >nul 2>&1 || (
+  echo Installing the app components, please wait...
   %PY% -m venv .venv || goto fail
   .venv\Scripts\python -m pip install -q -r requirements.txt || goto fail
-  echo ok> .venv\ready
+  copy /y requirements.txt .venv\installed.txt >nul
 )
 echo The app is running. Keep this window open; closing it stops the app.
 .venv\Scripts\python -m backend.run || goto fail
